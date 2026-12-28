@@ -15,14 +15,12 @@ Resize the \cs{textbullet} without changing its vertical center
 
 Oliver Beery
 
-Version 2.0.5\quad 18 February 2026
+Version 2.0.6\quad 27 December 2026
 
 
 \section{Introduction}
-\label{sec:intro}
 
 \subsection{About}
-\label{subsec:about}
 
 The \pkg{scaletextbullet} package enables the user to resize the
 \cs{textbullet} without moving its vertical center, unlike direct usage of the
@@ -41,7 +39,6 @@ Exchange thread.%
 \footnote{\url{https://tex.stackexchange.com/questions/119319/how-to-correctly-shrink-the-bullets-of-itemize}}
 
 \subsection{Loading the package}
-\label{subsec:loading}
 
 \listheading{Requirements:}
 \begin{itemize}
@@ -50,7 +47,6 @@ Exchange thread.%
 \end{itemize}
 
 \subsection{Syntax}
-\label{subsec:syntax}
 
 This documentation uses the syntaxes \meta{number} and \meta{integer}.
 These syntaxes have the same meaning as the arguments to \cs{fpeval} and
@@ -58,9 +54,8 @@ These syntaxes have the same meaning as the arguments to \cs{fpeval} and
 
 
 \section{Commands}
-\label{sec:commands}
 
-\begin{code}{\settextbulletfactor}
+\begin{codedoc}{\settextbulletfactor}
   \begin{syntax}
     \cs{settextbulletfactor} \marg{number}
   \end{syntax}
@@ -71,9 +66,9 @@ These syntaxes have the same meaning as the arguments to \cs{fpeval} and
   The initial \cs{textbullet} factor is \num{0.4}---this matches the
   dimensions of the \cs{textbullet} of the Latin Modern font at size
   \qty{10}{pt}.
-\end{code}
+\end{codedoc}
 
-\begin{code}{\scaletextbullet}
+\begin{codedoc}{\scaletextbullet}
   \begin{syntax}
     \cs{scaletextbullet} \marg{number}
   \end{syntax}
@@ -81,18 +76,21 @@ These syntaxes have the same meaning as the arguments to \cs{fpeval} and
   The new \cs{textbullet} will be printed with the same vertical center only if
   the \cs{textbullet} factor is set to the correct value.
 
-  \listheading{Some exceptions:}
+  Some exceptions:
   \begin{itemize}
-    \item
-    Issues an error if $\meta{number}<\num{0}$.
+    \item Issues an error if $\meta{number}<\num{0}$.
     \item
     Issues a warning if the new \cs{textbullet} would have zero dimensions.
-    \item
-    Cannot be used in math mode.
+    \item Cannot be used in math mode.
   \end{itemize}
-\end{code}
+  \begin{codedemo}
+    \scaletextbullet{1}\\
+    \scaletextbullet{2}\\
+    \scaletextbullet{0.5}
+  \end{codedemo}
+\end{codedoc}
 
-\begin{code}{\scaletextbullets}
+\begin{codedoc}{\scaletextbullets}
   \begin{syntax}
     \cs{scaletextbullets} \oarg{number} \marg{integer}
   \end{syntax}
@@ -109,21 +107,26 @@ These syntaxes have the same meaning as the arguments to \cs{fpeval} and
   The new \cs{textbullet} will be printed with the same vertical center only if
   the \cs{textbullet} factor is set to the correct value.
 
-  \listheading{Some exceptions:}
+  Some exceptions:
   \begin{itemize}
     \item
     Issues an error if $\meta{integer}<\num{0}$ or $\meta{number}<\num{0}$.
-    \item
-    Issues a warning if $\meta{integer}=\num{0}$.
+    \item Issues a warning if $\meta{integer}=\num{0}$.
     \item
     Issues a warning if the new \cs{textbullet} would have zero dimensions.
-    \item
-    Cannot be used in math mode.
+    \item Cannot be used in math mode.
   \end{itemize}
-\end{code}
+  \begin{codedemo}
+    \scaletextbullets{1}\\
+    \scaletextbullets{2}\\
+    \scaletextbullets{3}\\
+    \scaletextbullets[2]{2}\\
+    \scaletextbullets[0.5]{3}
+  \end{codedemo}
+\end{codedoc}
 
-\begin{code}{\scaletextbulletdebug}
-  This command is provided only to help the user estimate the \cs{textbullet}
+\begin{codedoc}{\scaletextbulletdebug}
+  This command is defined only to help the user estimate the \cs{textbullet}
   factor.
   Prints \num{15} consecutive \cs{textbullet}s with decreasing sizes.
   The \cs{textbullet}s are followed by the original \cs{textbullet} inside a
@@ -134,11 +137,13 @@ These syntaxes have the same meaning as the arguments to \cs{fpeval} and
   consecutive \cs{textbullet}s have the same vertical center and the
   \cs{textbullet} fits nicely inside the framed box.
   Cannot be used in math mode.
-\end{code}
+  \begin{codedemo}
+    \scaletextbulletdebug
+  \end{codedemo}
+\end{codedoc}
 
 
 \section{Application}
-\label{sec:application}
 
 I wrote this package primarily to create nicer-looking itemized lists.
 The default list labels in \LaTeX{} (and other programs) fail to communicate
@@ -269,7 +274,6 @@ This example uses STIX Two Text (top) and Source Serif 4 (bottom).
 
 
 \section{Implementation notes}
-\label{sec:implementation}
 
 The procedure of resizing the \cs{textbullet} without changing its vertical
 center, including the definition of the \cs{textbullet} factor, makes an

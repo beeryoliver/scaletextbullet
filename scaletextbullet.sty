@@ -8,7 +8,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{scaletextbullet}{2026-02-18}{2.0.5}
+\ProvidesExplPackage{scaletextbullet}{2026-10-31}{2.0.6}
   {Resize the \noexpand\textbullet without changing its vertical center.}
 
 \msg_new:nnn { scaletextbullet } { l3kernel }
@@ -215,8 +215,8 @@
       }
     \,
     \group_begin:
-      \setlength \fboxrule { 0.1pt }
-      \setlength \fboxsep { 0pt }
+      \dim_set:Nn \fboxrule { 0.1pt }
+      \dim_zero:N \fboxsep
       \framebox
         [
           \fp_to_dim:n
