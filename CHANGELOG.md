@@ -11,6 +11,7 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 
 ### Changed
 - Maintenance update before TeX Live 2027.
+- Added more examples to the documentation.
 
 ## [v2.0.5] - 2026-02-18
 
