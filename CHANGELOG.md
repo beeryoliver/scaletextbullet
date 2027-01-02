@@ -7,7 +7,7 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 
 ## [Unreleased]
 
-## [v2.0.6] -- 2027-XX-XX
+## [v2.0.6] -- 2027-01-02
 
 ### Changed
 - Maintenance update before TeX Live 2027.
